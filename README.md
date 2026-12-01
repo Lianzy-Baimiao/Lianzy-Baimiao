@@ -31,9 +31,9 @@
 <img src="./assets/trail.svg" width="840" alt="贡献足迹 · Pixel trail" />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg" />
-  <img src="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg" width="840" alt="像素贪吃蛇，沿着 GitHub 贡献记录继续冒险" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake-dark.svg?v=pixel" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" />
+  <img src="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" width="840" alt="像素贪吃蛇，沿着 GitHub 贡献记录继续冒险" />
 </picture>
 
 </div>
