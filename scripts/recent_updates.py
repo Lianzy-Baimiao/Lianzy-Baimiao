@@ -1,28 +1,29 @@
-"""生成个人主页 README 用的两张图（由 .github/workflows/recent-updates.yml 定时跑）：
+"""定时生成像素风主页：近期发布、Issue / PR 看板，以及共用装饰。"""
 
-- assets/issues.svg：各仓库未关闭 Issue / PR 数量看板
-- assets/recent.svg：近期更新，公开、非 fork 仓库按最新 Release 发布时间取前 5
-
-两张图都是 840 宽，和 README 里贪吃蛇图的宽度一致。
-"""
 import datetime
 import json
 import os
+import unicodedata
 import urllib.error
 import urllib.request
+
+from pixel_art import (
+    AMBER, BG, BORDER, INK, LAVENDER, MINT, MUTED, SURFACE,
+    banner_svg, button_svg, pixel_box, pixel_text, rect, section_heading,
+    svg_head, text, trail_svg,
+)
 
 USER = "Lianzy-Baimiao"
 TOP = 5
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-WIDTH = 840
-BG = "#0d1117"
-FONT = '"Segoe UI",Ubuntu,"Microsoft YaHei",sans-serif'
-
 
 def api(path):
-    req = urllib.request.Request("https://api.github.com" + path, headers={"Accept": "application/vnd.github+json"})
+    req = urllib.request.Request(
+        "https://api.github.com" + path,
+        headers={"Accept": "application/vnd.github+json", "User-Agent": USER + "-profile"},
+    )
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         req.add_header("Authorization", "Bearer " + token)
@@ -35,12 +36,20 @@ def api(path):
         raise
 
 
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def clip(s, n):
-    return s if len(s) <= n else s[: n - 1] + "…"
+def clip(label, max_units):
+    """按显示宽度截断，中文算两格，避免描述挤出像素卡片。"""
+    label = " ".join(str(label).split())
+    width = sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in label)
+    if width <= max_units:
+        return label
+    result, used = [], 0
+    for char in label:
+        units = 2 if unicodedata.east_asian_width(char) in "WF" else 1
+        if used + units > max_units - 2:
+            break
+        result.append(char)
+        used += units
+    return "".join(result) + "…"
 
 
 def write(rel_path, lines):
@@ -50,68 +59,66 @@ def write(rel_path, lines):
         fh.write("\n".join(lines) + "\n")
 
 
-def svg_head(height, style):
+def own_repos():
+    repos = api(f"/users/{USER}/repos?per_page=100&type=owner") or []
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}">',
-        f"<style>{style}</style>",
-        f'<rect width="{WIDTH}" height="{height}" rx="8" fill="{BG}"/>',
+        repo for repo in repos
+        if not repo["fork"] and not repo["archived"]
+        and not repo.get("private") and repo["name"] != USER
     ]
 
 
-def own_repos():
-    repos = api(f"/users/{USER}/repos?per_page=100&type=owner") or []
-    return [r for r in repos if not r["fork"] and not r["archived"] and r["name"] != USER]
-
-
-# ---------------------------------------------------------------------------
-# 近期更新
-# ---------------------------------------------------------------------------
+def decorations():
+    write("assets/banner.svg", banner_svg())
+    write("assets/trail.svg", trail_svg())
+    folder = ["###.....", "########", "#......#", "#......#", "#......#", "########"]
+    issue = ["..###...", ".#...#..", "#..#..#.", "#..#..#.", ".#...#..", "..###..."]
+    pull = [".##..##.", ".##..##.", "..#..#..", "..####..", "..#.....", ".##....."]
+    write("assets/button-projects.svg", button_svg("PROJECTS", 156, MINT, folder))
+    write("assets/button-issues.svg", button_svg("ISSUES", 132, AMBER, issue))
+    write("assets/button-prs.svg", button_svg("PULL REQUESTS", 220, LAVENDER, pull))
 
 
 def recent_svg(repos):
     items = []
     for repo in repos:
-        rel = api(f"/repos/{USER}/{repo['name']}/releases/latest")
-        if not rel or not rel.get("published_at"):
+        release = api(f"/repos/{USER}/{repo['name']}/releases/latest")
+        if not release or not release.get("published_at"):
             continue
-        when = datetime.datetime.fromisoformat(rel["published_at"].replace("Z", "+00:00")).astimezone(TZ)
-        items.append((when, repo["name"], rel["tag_name"], repo.get("description") or ""))
+        when = datetime.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")).astimezone(TZ)
+        items.append((when, repo["name"], release["tag_name"], repo.get("description") or ""))
     items.sort(reverse=True)
     items = items[:TOP]
 
-    row_h, top = 40, 18
-    height = top + max(len(items), 1) * row_h + 8
-    out = svg_head(
-        height,
-        f".n{{font:600 15px {FONT};fill:#c9d1d9}}.v{{font:700 13px {FONT};fill:#0d1117}}"
-        f".d{{font:500 14px {FONT};fill:#8b949e}}.s{{font:400 14px {FONT};fill:#8b949e}}",
-    )
-    for i, (when, name, tag, desc) in enumerate(items):
-        y = top + i * row_h
-        if i:
-            out.append(f'<line x1="16" y1="{y - 8}" x2="{WIDTH - 16}" y2="{y - 8}" stroke="#21262d"/>')
-        out.append(f'<text x="16" y="{y + 17}" class="n">{esc(clip(name, 30))}</text>')
-        out.append(f'<rect x="270" y="{y}" width="78" height="24" rx="12" fill="#39d353"/>')
-        out.append(f'<text x="309" y="{y + 17}" text-anchor="middle" class="v">{esc(clip(tag, 10))}</text>')
-        out.append(f'<text x="364" y="{y + 17}" class="d">{when:%Y-%m-%d}</text>')
-        out.append(f'<text x="470" y="{y + 17}" class="s">{esc(clip(desc, 24))}</text>')
+    top, row_h = 98, 62
+    height = top + max(len(items), 1) * row_h + 22
+    out = svg_head(height, "近期发布 · Latest drops", "最近五个公开项目的正式 Release，按发布时间排序。")
+    out += section_heading("01", "LATEST DROPS", "近期发布 / 把新想法放进背包。")
+    out.append(pixel_text("LATEST 05", 698, 34, 1, MINT))
+    for index, (when, name, tag, description) in enumerate(items):
+        y = top + index * row_h
+        out += [
+            pixel_box(28, y, 784, 54),
+            pixel_box(40, y + 12, 28, 28, BG, MINT if index == 0 else BORDER),
+            pixel_text(f"{index + 1:02}", 43, y + 22, 2, MINT if index == 0 else MUTED),
+            text(clip(name, 32), 84, y + 23, 16, INK, 600),
+            pixel_box(434, y + 9, 136, 24, "#2c4036", "#526d58"),
+            text(clip(tag, 15), 502, y + 26, 13, MINT, 600, "middle"),
+            text(f"{when:%Y-%m-%d}", 792, y + 25, 13, MUTED, anchor="end"),
+            text(clip(description or "新版本已发布", 92), 84, y + 44, 12, MUTED),
+        ]
+    if not items:
+        out.append(text("背包还是空的，下一次发布见。", 44, top + 32, 14, MUTED))
     out.append("</svg>")
     write("assets/recent.svg", out)
+    print(f"近期发布：{len(items)} 个项目")
 
 
-# ---------------------------------------------------------------------------
-# Issue / PR 看板
-# ---------------------------------------------------------------------------
-
-
-def pill(x, y, label, n, color):
-    """一个「Iss 3」样式的胶囊；数量为 0 时置灰。"""
-    fill = color if n else "#21262d"
-    fg = "#0d1117" if n else "#8b949e"
-    w = 58
+def counter(x, y, label, count, color):
+    active = bool(count)
     return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="12" fill="{fill}"/>'
-        f'<text x="{x + w / 2}" y="{y + 17}" text-anchor="middle" class="p" fill="{fg}">{label} {n}</text>'
+        pixel_box(x, y, 82, 22, "#30283c" if active else BG, color if active else BORDER)
+        + text(f"{label} {count}", x + 41, y + 15, 12, color if active else MUTED, 600, "middle")
     )
 
 
@@ -121,22 +128,41 @@ def issues_svg(repos):
         prs = len(api(f"/repos/{USER}/{repo['name']}/pulls?state=open&per_page=100") or [])
         issues = max(repo.get("open_issues_count", 0) - prs, 0)
         data.append((repo["name"], issues, prs))
-    data.sort(key=lambda d: (-(d[1] + d[2]), d[0].lower()))
+    data.sort(key=lambda item: (-(item[1] + item[2]), item[0].lower()))
 
-    cols, col_w, row_h, top = 3, WIDTH // 3, 44, 20
-    rows = (len(data) + cols - 1) // cols
-    out = svg_head(top + rows * row_h + 10, f".n{{font:500 15px {FONT};fill:#c9d1d9}}.p{{font:700 14px {FONT}}}")
-    for i, (name, issues, prs) in enumerate(data):
-        x = (i % cols) * col_w + 16
-        y = top + (i // cols) * row_h
-        out.append(f'<text x="{x}" y="{y + 17}" class="n">{esc(clip(name.replace("astrbot_plugin_", ""), 15))}</text>')
-        out.append(pill(x + col_w - 160, y, "Iss", issues, "#e3b341"))
-        out.append(pill(x + col_w - 96, y, "PR", prs, "#58a6ff"))
+    issue_count, pr_count = sum(item[1] for item in data), sum(item[2] for item in data)
+    cols, col_w, gap, row_h, top = 3, 256, 8, 66, 130
+    rows = max((len(data) + cols - 1) // cols, 1)
+    height = top + rows * row_h + 14
+    out = svg_head(height, "待处理 · Quest log", "各公开项目未关闭的 Issue 与 Pull Request 数量。", AMBER)
+    out += section_heading("02", "QUEST LOG", "待处理 / 每一个小问题，都是下一关。", AMBER)
+    out += [
+        pixel_text(f"{issue_count:02} ISSUES", 32, 102, 1, AMBER),
+        pixel_text(f"{pr_count:02} PULL REQUESTS", 146, 102, 1, LAVENDER),
+        pixel_text(f"{len(data):02} PROJECTS", 734, 102, 1, MUTED),
+    ]
+    for index, (name, issues, prs) in enumerate(data):
+        x = 28 + (index % cols) * (col_w + gap)
+        y = top + (index // cols) * row_h
+        active = bool(issues + prs)
+        display_name = name.removeprefix("astrbot_plugin_")
+        out += [
+            pixel_box(x, y, col_w, 58, SURFACE, AMBER if active else BORDER),
+            rect(x + 12, y + 13, 6, 6, AMBER if active else "#607969"),
+            text(clip(display_name, 27), x + 26, y + 21, 13, INK, 600),
+            counter(x + 12, y + 29, "ISS", issues, AMBER),
+            counter(x + 100, y + 29, "PR", prs, LAVENDER),
+            pixel_text("OPEN" if active else "OK", x + 211, y + 37, 1, AMBER if active else "#7a9c84"),
+        ]
+    if not data:
+        out.append(text("暂时没有公开项目，准备开启新冒险。", 44, top + 32, 14, MUTED))
     out.append("</svg>")
     write("assets/issues.svg", out)
+    print(f"任务看板：{len(data)} 个项目，{issue_count} 个 Issue，{pr_count} 个 PR")
 
 
 if __name__ == "__main__":
+    decorations()
     repos = own_repos()
     issues_svg(repos)
     recent_svg(repos)

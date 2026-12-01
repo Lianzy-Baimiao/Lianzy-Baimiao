@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/recent-updates.yml"
+
+concurrency:
+  group: recent-updates
+  cancel-in-progress: false
 
 permissions:
   contents: write

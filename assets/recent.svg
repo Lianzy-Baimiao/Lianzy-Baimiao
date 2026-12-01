@@ -1,33 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="226" viewBox="0 0 840 226">
-<style>.n{font:600 15px "Segoe UI",Ubuntu,"Microsoft YaHei",sans-serif;fill:#c9d1d9}.v{font:700 13px "Segoe UI",Ubuntu,"Microsoft YaHei",sans-serif;fill:#0d1117}.d{font:500 14px "Segoe UI",Ubuntu,"Microsoft YaHei",sans-serif;fill:#8b949e}.s{font:400 14px "Segoe UI",Ubuntu,"Microsoft YaHei",sans-serif;fill:#8b949e}</style>
-<rect width="840" height="226" rx="8" fill="#0d1117"/>
-<text x="16" y="35" class="n">LiteView</text>
-<rect x="270" y="18" width="78" height="24" rx="12" fill="#39d353"/>
-<text x="309" y="35" text-anchor="middle" class="v">v1.13.0</text>
-<text x="364" y="35" class="d">2026-11-30</text>
-<text x="470" y="35" class="s">LiteView 轻量看图：Rust 编写，离…</text>
-<line x1="16" y1="50" x2="824" y2="50" stroke="#21262d"/>
-<text x="16" y="75" class="n">FluentCal</text>
-<rect x="270" y="58" width="78" height="24" rx="12" fill="#39d353"/>
-<text x="309" y="75" text-anchor="middle" class="v">v0.3.26</text>
-<text x="364" y="75" class="d">2026-11-27</text>
-<text x="470" y="75" class="s">原生 Windows 桌面日历与甘特图：任务拖…</text>
-<line x1="16" y1="90" x2="824" y2="90" stroke="#21262d"/>
-<text x="16" y="115" class="n">LiteTray</text>
-<rect x="270" y="98" width="78" height="24" rx="12" fill="#39d353"/>
-<text x="309" y="115" text-anchor="middle" class="v">v5.17.3</text>
-<text x="364" y="115" class="d">2026-11-25</text>
-<text x="470" y="115" class="s">轻量 Windows 多屏托盘与自定义时钟，集…</text>
-<line x1="16" y1="130" x2="824" y2="130" stroke="#21262d"/>
-<text x="16" y="155" class="n">AirPlay3</text>
-<rect x="270" y="138" width="78" height="24" rx="12" fill="#39d353"/>
-<text x="309" y="155" text-anchor="middle" class="v">v3.28.2</text>
-<text x="364" y="155" class="d">2026-11-18</text>
-<text x="470" y="155" class="s">AirPlay3 Rust 重写版：复刻经典国…</text>
-<line x1="16" y1="170" x2="824" y2="170" stroke="#21262d"/>
-<text x="16" y="195" class="n">AudioPin</text>
-<rect x="270" y="178" width="78" height="24" rx="12" fill="#39d353"/>
-<text x="309" y="195" text-anchor="middle" class="v">v0.1.7</text>
-<text x="364" y="195" class="d">2026-11-12</text>
-<text x="470" y="195" class="s">Rust 原生 Windows 音频守护：AM…</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">近期发布 · Latest drops</title>
+<desc id="desc">最近五个公开项目的正式 Release，按发布时间排序。</desc>
+<style>text{font-family:"Cascadia Mono","SFMono-Regular",Consolas,"Microsoft YaHei",monospace}</style>
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#2b263f"/></pattern></defs>
+<path d="M4 0H836V4H840V426H836V430H4V426H0V4H4Z" fill="#49405f"/><path d="M6 4H834V6H836V424H834V426H6V424H4V6H6Z" fill="#171626"/>
+<path d="M12 8H828V12H832V418H828V422H12V418H8V12H12Z" fill="url(#grid)"/>
+<rect x="24" y="0" width="56" height="4" fill="#a4e8b0"/>
+<rect x="760" y="426" width="56" height="4" fill="#a4e8b0"/>
+<path d="M32 28H64V32H68V60H64V64H32V60H28V32H32Z" fill="#a4e8b0"/><path d="M32 30H64V32H66V60H64V62H32V60H30V32H32Z" fill="#171626"/>
+<path fill="#a4e8b0" d="M39 39h6v2h-6zM37 41h2v2h-2zM45 41h2v2h-2zM37 43h2v2h-2zM43 43h4v2h-4zM37 45h2v2h-2zM41 45h2v2h-2zM45 45h2v2h-2zM37 47h4v2h-4zM45 47h2v2h-2zM37 49h2v2h-2zM45 49h2v2h-2zM39 51h6v2h-6zM53 39h2v2h-2zM51 41h4v2h-4zM53 43h2v2h-2zM53 45h2v2h-2zM53 47h2v2h-2zM53 49h2v2h-2zM51 51h6v2h-6z"/>
+<path fill="#f0ecdf" d="M84 30h2v2h-2zM84 32h2v2h-2zM84 34h2v2h-2zM84 36h2v2h-2zM84 38h2v2h-2zM84 40h2v2h-2zM84 42h10v2h-10zM98 30h6v2h-6zM96 32h2v2h-2zM104 32h2v2h-2zM96 34h2v2h-2zM104 34h2v2h-2zM96 36h10v2h-10zM96 38h2v2h-2zM104 38h2v2h-2zM96 40h2v2h-2zM104 40h2v2h-2zM96 42h2v2h-2zM104 42h2v2h-2zM108 30h10v2h-10zM112 32h2v2h-2zM112 34h2v2h-2zM112 36h2v2h-2zM112 38h2v2h-2zM112 40h2v2h-2zM112 42h2v2h-2zM120 30h10v2h-10zM120 32h2v2h-2zM120 34h2v2h-2zM120 36h8v2h-8zM120 38h2v2h-2zM120 40h2v2h-2zM120 42h10v2h-10zM134 30h8v2h-8zM132 32h2v2h-2zM132 34h2v2h-2zM134 36h6v2h-6zM140 38h2v2h-2zM140 40h2v2h-2zM132 42h8v2h-8zM144 30h10v2h-10zM148 32h2v2h-2zM148 34h2v2h-2zM148 36h2v2h-2zM148 38h2v2h-2zM148 40h2v2h-2zM148 42h2v2h-2zM168 30h8v2h-8zM168 32h2v2h-2zM176 32h2v2h-2zM168 34h2v2h-2zM176 34h2v2h-2zM168 36h2v2h-2zM176 36h2v2h-2zM168 38h2v2h-2zM176 38h2v2h-2zM168 40h2v2h-2zM176 40h2v2h-2zM168 42h8v2h-8zM180 30h8v2h-8zM180 32h2v2h-2zM188 32h2v2h-2zM180 34h2v2h-2zM188 34h2v2h-2zM180 36h8v2h-8zM180 38h2v2h-2zM184 38h2v2h-2zM180 40h2v2h-2zM186 40h2v2h-2zM180 42h2v2h-2zM188 42h2v2h-2zM194 30h6v2h-6zM192 32h2v2h-2zM200 32h2v2h-2zM192 34h2v2h-2zM200 34h2v2h-2zM192 36h2v2h-2zM200 36h2v2h-2zM192 38h2v2h-2zM200 38h2v2h-2zM192 40h2v2h-2zM200 40h2v2h-2zM194 42h6v2h-6zM204 30h8v2h-8zM204 32h2v2h-2zM212 32h2v2h-2zM204 34h2v2h-2zM212 34h2v2h-2zM204 36h8v2h-8zM204 38h2v2h-2zM204 40h2v2h-2zM204 42h2v2h-2zM218 30h8v2h-8zM216 32h2v2h-2zM216 34h2v2h-2zM218 36h6v2h-6zM224 38h2v2h-2zM224 40h2v2h-2zM216 42h8v2h-8z"/>
+<text x="84" y="65" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="start">近期发布 / 把新想法放进背包。</text>
+<rect x="28" y="82" width="784" height="2" fill="#49405f"/>
+<rect x="28" y="82" width="64" height="2" fill="#a4e8b0"/>
+<path fill="#a4e8b0" d="M698 34h1v1h-1zM698 35h1v1h-1zM698 36h1v1h-1zM698 37h1v1h-1zM698 38h1v1h-1zM698 39h1v1h-1zM698 40h5v1h-5zM705 34h3v1h-3zM704 35h1v1h-1zM708 35h1v1h-1zM704 36h1v1h-1zM708 36h1v1h-1zM704 37h5v1h-5zM704 38h1v1h-1zM708 38h1v1h-1zM704 39h1v1h-1zM708 39h1v1h-1zM704 40h1v1h-1zM708 40h1v1h-1zM710 34h5v1h-5zM712 35h1v1h-1zM712 36h1v1h-1zM712 37h1v1h-1zM712 38h1v1h-1zM712 39h1v1h-1zM712 40h1v1h-1zM716 34h5v1h-5zM716 35h1v1h-1zM716 36h1v1h-1zM716 37h4v1h-4zM716 38h1v1h-1zM716 39h1v1h-1zM716 40h5v1h-5zM723 34h4v1h-4zM722 35h1v1h-1zM722 36h1v1h-1zM723 37h3v1h-3zM726 38h1v1h-1zM726 39h1v1h-1zM722 40h4v1h-4zM728 34h5v1h-5zM730 35h1v1h-1zM730 36h1v1h-1zM730 37h1v1h-1zM730 38h1v1h-1zM730 39h1v1h-1zM730 40h1v1h-1zM741 34h3v1h-3zM740 35h1v1h-1zM744 35h1v1h-1zM740 36h1v1h-1zM743 36h2v1h-2zM740 37h1v1h-1zM742 37h1v1h-1zM744 37h1v1h-1zM740 38h2v1h-2zM744 38h1v1h-1zM740 39h1v1h-1zM744 39h1v1h-1zM741 40h3v1h-3zM746 34h5v1h-5zM746 35h1v1h-1zM746 36h1v1h-1zM746 37h4v1h-4zM750 38h1v1h-1zM750 39h1v1h-1zM746 40h4v1h-4z"/>
+<path d="M32 98H808V102H812V148H808V152H32V148H28V102H32Z" fill="#49405f"/><path d="M32 100H808V102H810V148H808V150H32V148H30V102H32Z" fill="#211e35"/>
+<path d="M44 110H64V114H68V134H64V138H44V134H40V114H44Z" fill="#a4e8b0"/><path d="M44 112H64V114H66V134H64V136H44V134H42V114H44Z" fill="#171626"/>
+<path fill="#a4e8b0" d="M45 120h6v2h-6zM43 122h2v2h-2zM51 122h2v2h-2zM43 124h2v2h-2zM49 124h4v2h-4zM43 126h2v2h-2zM47 126h2v2h-2zM51 126h2v2h-2zM43 128h4v2h-4zM51 128h2v2h-2zM43 130h2v2h-2zM51 130h2v2h-2zM45 132h6v2h-6zM59 120h2v2h-2zM57 122h4v2h-4zM59 124h2v2h-2zM59 126h2v2h-2zM59 128h2v2h-2zM59 130h2v2h-2zM57 132h6v2h-6z"/>
+<text x="84" y="121" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">LiteView</text>
+<path d="M438 107H566V111H570V127H566V131H438V127H434V111H438Z" fill="#526d58"/><path d="M438 109H566V111H568V127H566V129H438V127H436V111H438Z" fill="#2c4036"/>
+<text x="502" y="124" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v1.13.0</text>
+<text x="792" y="123" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-30</text>
+<text x="84" y="142" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">LiteView 轻量看图：Rust 编写，离线、双击秒开、滚轮缩放，GIF / APNG / WebP 动图逐帧查看，画…</text>
+<path d="M32 160H808V164H812V210H808V214H32V210H28V164H32Z" fill="#49405f"/><path d="M32 162H808V164H810V210H808V212H32V210H30V164H32Z" fill="#211e35"/>
+<path d="M44 172H64V176H68V196H64V200H44V196H40V176H44Z" fill="#49405f"/><path d="M44 174H64V176H66V196H64V198H44V196H42V176H44Z" fill="#171626"/>
+<path fill="#aaa2bd" d="M45 182h6v2h-6zM43 184h2v2h-2zM51 184h2v2h-2zM43 186h2v2h-2zM49 186h4v2h-4zM43 188h2v2h-2zM47 188h2v2h-2zM51 188h2v2h-2zM43 190h4v2h-4zM51 190h2v2h-2zM43 192h2v2h-2zM51 192h2v2h-2zM45 194h6v2h-6zM57 182h6v2h-6zM55 184h2v2h-2zM63 184h2v2h-2zM63 186h2v2h-2zM61 188h2v2h-2zM59 190h2v2h-2zM57 192h2v2h-2zM55 194h10v2h-10z"/>
+<text x="84" y="183" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">FluentCal</text>
+<path d="M438 169H566V173H570V189H566V193H438V189H434V173H438Z" fill="#526d58"/><path d="M438 171H566V173H568V189H566V191H438V189H436V173H438Z" fill="#2c4036"/>
+<text x="502" y="186" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v0.3.26</text>
+<text x="792" y="185" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-27</text>
+<text x="84" y="204" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">原生 Windows 桌面日历与甘特图：任务拖动、分组筛选、完成日期、农历与提醒，配套安卓客户端和…</text>
+<path d="M32 222H808V226H812V272H808V276H32V272H28V226H32Z" fill="#49405f"/><path d="M32 224H808V226H810V272H808V274H32V272H30V226H32Z" fill="#211e35"/>
+<path d="M44 234H64V238H68V258H64V262H44V258H40V238H44Z" fill="#49405f"/><path d="M44 236H64V238H66V258H64V260H44V258H42V238H44Z" fill="#171626"/>
+<path fill="#aaa2bd" d="M45 244h6v2h-6zM43 246h2v2h-2zM51 246h2v2h-2zM43 248h2v2h-2zM49 248h4v2h-4zM43 250h2v2h-2zM47 250h2v2h-2zM51 250h2v2h-2zM43 252h4v2h-4zM51 252h2v2h-2zM43 254h2v2h-2zM51 254h2v2h-2zM45 256h6v2h-6zM55 244h8v2h-8zM63 246h2v2h-2zM63 248h2v2h-2zM57 250h6v2h-6zM63 252h2v2h-2zM63 254h2v2h-2zM55 256h8v2h-8z"/>
+<text x="84" y="245" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">LiteTray</text>
+<path d="M438 231H566V235H570V251H566V255H438V251H434V235H438Z" fill="#526d58"/><path d="M438 233H566V235H568V251H566V253H438V251H436V235H438Z" fill="#2c4036"/>
+<text x="502" y="248" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v5.17.3</text>
+<text x="792" y="247" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-25</text>
+<text x="84" y="266" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">轻量 Windows 多屏托盘与自定义时钟，集成日历、天气和日程提醒。Native Windows multi-monitor …</text>
+<path d="M32 284H808V288H812V334H808V338H32V334H28V288H32Z" fill="#49405f"/><path d="M32 286H808V288H810V334H808V336H32V334H30V288H32Z" fill="#211e35"/>
+<path d="M44 296H64V300H68V320H64V324H44V320H40V300H44Z" fill="#49405f"/><path d="M44 298H64V300H66V320H64V322H44V320H42V300H44Z" fill="#171626"/>
+<path fill="#aaa2bd" d="M45 306h6v2h-6zM43 308h2v2h-2zM51 308h2v2h-2zM43 310h2v2h-2zM49 310h4v2h-4zM43 312h2v2h-2zM47 312h2v2h-2zM51 312h2v2h-2zM43 314h4v2h-4zM51 314h2v2h-2zM43 316h2v2h-2zM51 316h2v2h-2zM45 318h6v2h-6zM61 306h2v2h-2zM59 308h4v2h-4zM57 310h2v2h-2zM61 310h2v2h-2zM55 312h2v2h-2zM61 312h2v2h-2zM55 314h10v2h-10zM61 316h2v2h-2zM61 318h2v2h-2z"/>
+<text x="84" y="307" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">AirPlay3</text>
+<path d="M438 293H566V297H570V313H566V317H438V313H434V297H438Z" fill="#526d58"/><path d="M438 295H566V297H568V313H566V315H438V313H436V297H438Z" fill="#2c4036"/>
+<text x="502" y="310" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v3.28.2</text>
+<text x="792" y="309" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-18</text>
+<text x="84" y="328" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">AirPlay3 Rust 重写版：复刻经典国产绿色音乐播放器 AirPlay3（2012）的原版界面 · 经典软件回归…</text>
+<path d="M32 346H808V350H812V396H808V400H32V396H28V350H32Z" fill="#49405f"/><path d="M32 348H808V350H810V396H808V398H32V396H30V350H32Z" fill="#211e35"/>
+<path d="M44 358H64V362H68V382H64V386H44V382H40V362H44Z" fill="#49405f"/><path d="M44 360H64V362H66V382H64V384H44V382H42V362H44Z" fill="#171626"/>
+<path fill="#aaa2bd" d="M45 368h6v2h-6zM43 370h2v2h-2zM51 370h2v2h-2zM43 372h2v2h-2zM49 372h4v2h-4zM43 374h2v2h-2zM47 374h2v2h-2zM51 374h2v2h-2zM43 376h4v2h-4zM51 376h2v2h-2zM43 378h2v2h-2zM51 378h2v2h-2zM45 380h6v2h-6zM55 368h10v2h-10zM55 370h2v2h-2zM55 372h2v2h-2zM55 374h8v2h-8zM63 376h2v2h-2zM63 378h2v2h-2zM55 380h8v2h-8z"/>
+<text x="84" y="369" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">AudioPin</text>
+<path d="M438 355H566V359H570V375H566V379H438V375H434V359H438Z" fill="#526d58"/><path d="M438 357H566V359H568V375H566V377H438V375H436V359H438Z" fill="#2c4036"/>
+<text x="502" y="372" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v0.1.7</text>
+<text x="792" y="371" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-12</text>
+<text x="84" y="390" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">Rust 原生 Windows 音频守护：AMD 麦克风降噪、输入设备固定、托盘通知与更新检查</text>
 </svg>
