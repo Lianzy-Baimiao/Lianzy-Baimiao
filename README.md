@@ -1,39 +1,43 @@
-<div align="center">
+<!-- profile:start -->
+<p align="center">
+  <a href="https://github.com/Lianzy-Baimiao?tab=repositories&amp;sort=updated">全部项目 · 18</a> ·
+  <a href="https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao">Issue · 2</a> ·
+  <a href="https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao">PR · 0</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Lianzy-Baimiao/LiteView"><img src="./assets/projects/LiteView.svg" width="260" height="64" alt="LiteView · 2 个未关闭 Issue · 0 个未关闭 PR · v1.14.0" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/FluentCal"><img src="./assets/projects/FluentCal.svg" width="260" height="64" alt="FluentCal · 0 个未关闭 Issue · 0 个未关闭 PR · v0.3.26" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/LiteTray"><img src="./assets/projects/LiteTray.svg" width="260" height="64" alt="LiteTray · 0 个未关闭 Issue · 0 个未关闭 PR · v5.17.3" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/AirPlay3"><img src="./assets/projects/AirPlay3.svg" width="260" height="64" alt="AirPlay3 · 0 个未关闭 Issue · 0 个未关闭 PR · v3.28.2" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/AudioPin"><img src="./assets/projects/AudioPin.svg" width="260" height="64" alt="AudioPin · 0 个未关闭 Issue · 0 个未关闭 PR · v0.1.7" /></a>
+</p>
+<details>
+<summary>其余项目 · 13</summary>
 
-<p><img src="./assets/banner.svg" width="840" alt="白描 · Lianzy-Baimiao — 一点灵感，一点代码。" /></p>
-
-<p>
-  <a href="https://github.com/Lianzy-Baimiao?tab=repositories&sort=updated"><img src="./assets/button-projects.svg" width="156" height="36" alt="查看全部项目" /></a>
-  <a href="https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ALianzy-Baimiao"><img src="./assets/button-issues.svg" width="132" height="36" alt="查看全部未关闭 Issue" /></a>
-  <a href="https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3ALianzy-Baimiao"><img src="./assets/button-prs.svg" width="220" height="36" alt="查看全部未关闭 Pull Request" /></a>
+<p align="center">
+  <a href="https://github.com/Lianzy-Baimiao/astrbot_plugin_bililive"><img src="./assets/projects/astrbot_plugin_bililive.svg" width="260" height="64" alt="astrbot_plugin_bililive · 0 个未关闭 Issue · 0 个未关闭 PR · v2.4.7" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/astrbot_plugin_keyword_reply"><img src="./assets/projects/astrbot_plugin_keyword_reply.svg" width="260" height="64" alt="astrbot_plugin_keyword_reply · 0 个未关闭 Issue · 0 个未关闭 PR · v1.0.8" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/astrbot_plugin_wow"><img src="./assets/projects/astrbot_plugin_wow.svg" width="260" height="64" alt="astrbot_plugin_wow · 0 个未关闭 Issue · 0 个未关闭 PR · v1.1.48" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/astrbot_plugin_wuxianews"><img src="./assets/projects/astrbot_plugin_wuxianews.svg" width="260" height="64" alt="astrbot_plugin_wuxianews · 0 个未关闭 Issue · 0 个未关闭 PR · v1.3.7" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/BaimiaoToolbox"><img src="./assets/projects/BaimiaoToolbox.svg" width="260" height="64" alt="BaimiaoToolbox · 0 个未关闭 Issue · 0 个未关闭 PR · v1.9.22" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/crdsrw"><img src="./assets/projects/crdsrw.svg" width="260" height="64" alt="crdsrw · 0 个未关闭 Issue · 0 个未关闭 PR" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/FeatherMD"><img src="./assets/projects/FeatherMD.svg" width="260" height="64" alt="FeatherMD · 0 个未关闭 Issue · 0 个未关闭 PR · v0.1.14" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/jandan-gif-restore"><img src="./assets/projects/jandan-gif-restore.svg" width="260" height="64" alt="jandan-gif-restore · 0 个未关闭 Issue · 0 个未关闭 PR" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/l549349545.github.io"><img src="./assets/projects/l549349545.github.io.svg" width="260" height="64" alt="l549349545.github.io · 0 个未关闭 Issue · 0 个未关闭 PR" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/MeetingStone_Happy"><img src="./assets/projects/MeetingStone_Happy.svg" width="260" height="64" alt="MeetingStone_Happy · 0 个未关闭 Issue · 0 个未关闭 PR · meeting_stone_happy_20261021" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/MeetingStoneEllesmereUI"><img src="./assets/projects/MeetingStoneEllesmereUI.svg" width="260" height="64" alt="MeetingStoneEllesmereUI · 0 个未关闭 Issue · 0 个未关闭 PR · v1.4.23" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/probable-system"><img src="./assets/projects/probable-system.svg" width="260" height="64" alt="probable-system · 0 个未关闭 Issue · 0 个未关闭 PR" /></a>
+  <a href="https://github.com/Lianzy-Baimiao/WowAltBoard"><img src="./assets/projects/WowAltBoard.svg" width="260" height="64" alt="WowAltBoard · 0 个未关闭 Issue · 0 个未关闭 PR · v1.22.4" /></a>
 </p>
 
-</div>
+</details>
+<p align="center"><sub>公开项目的未关闭数量 · 每小时自动更新</sub></p>
+<!-- profile:end -->
 
-<!-- recent:start -->
-<div align="center">
-
-<a href="https://github.com/Lianzy-Baimiao?tab=repositories&sort=updated"><img src="./assets/recent.svg" width="840" alt="近期发布 · 最近五个项目的 Release、版本号和发布日期" /></a>
-
-</div>
-<!-- recent:end -->
-
-<!-- issues-pr:start -->
-<div align="center">
-
-<p><img src="./assets/issues.svg" width="840" alt="待处理 · 各项目未关闭的 Issue 和 Pull Request 数量" /></p>
-
-</div>
-<!-- issues-pr:end -->
-
-<div align="center">
-
-<img src="./assets/trail.svg" width="840" alt="贡献足迹 · Pixel trail" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake-dark.svg?v=pixel" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" />
-  <img src="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" width="840" alt="像素贪吃蛇，沿着 GitHub 贡献记录继续冒险" />
-</picture>
-
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake-dark.svg?v=pixel" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" />
+    <img src="https://raw.githubusercontent.com/Lianzy-Baimiao/Lianzy-Baimiao/output/snake.svg?v=pixel" width="640" alt="GitHub 贡献足迹" />
+  </picture>
+</p>

@@ -2,12 +2,13 @@ name: recent-updates
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
+      - "README.md"
       - "scripts/**"
       - ".github/workflows/recent-updates.yml"
 
@@ -17,10 +18,13 @@ concurrency:
 
 permissions:
   contents: write
+  issues: read
+  pull-requests: read
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,8 +34,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          git add -A assets; git diff --cached --quiet && exit 0
+          git add README.md assets
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: 更新 Issue/PR 看板与近期更新"
+          git commit -m "chore: 更新项目版本与 Issue/PR 数量"
           git push

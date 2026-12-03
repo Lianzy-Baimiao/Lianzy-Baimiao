@@ -1,43 +1,60 @@
-"""定时生成像素风主页：近期发布、Issue / PR 看板，以及共用装饰。"""
+"""定时生成紧凑的项目卡片，更新主页的版本和未关闭 Issue / PR 数量。"""
 
 import datetime
+from html import escape
 import json
 import os
 import unicodedata
-import urllib.error
 import urllib.request
 
-from pixel_art import (
-    AMBER, BG, BORDER, INK, LAVENDER, MINT, MUTED, SURFACE,
-    banner_svg, button_svg, pixel_box, pixel_text, rect, section_heading,
-    svg_head, text, trail_svg,
-)
+from pixel_art import AMBER, INK, LAVENDER, MINT, MUTED, svg_head, text
 
 USER = "Lianzy-Baimiao"
 TOP = 5
+CARD_WIDTH = 260
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QUERY = """
+query($login: String!, $cursor: String) {
+  user(login: $login) {
+    repositories(first: 100, after: $cursor, ownerAffiliations: OWNER,
+                 privacy: PUBLIC, isFork: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name url isArchived
+        latestRelease { tagName publishedAt }
+        issues(states: OPEN) { totalCount }
+        pullRequests(states: OPEN) { totalCount }
+      }
+    }
+  }
+}
+"""
 
 
-def api(path):
-    req = urllib.request.Request(
-        "https://api.github.com" + path,
-        headers={"Accept": "application/vnd.github+json", "User-Agent": USER + "-profile"},
-    )
+def api(variables):
     token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        req.add_header("Authorization", "Bearer " + token)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.load(resp)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return None
-        raise
+    if not token:
+        raise RuntimeError("请设置 GITHUB_TOKEN，用于读取 GitHub 项目数据。")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": variables}).encode("utf-8"),
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+            "User-Agent": USER + "-profile",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        result = json.load(resp)
+    if result.get("errors"):
+        raise RuntimeError(json.dumps(result["errors"], ensure_ascii=False))
+    return result["data"]["user"]["repositories"]
 
 
 def clip(label, max_units):
-    """按显示宽度截断，中文算两格，避免描述挤出像素卡片。"""
+    """按显示宽度截断，中文算两格。"""
     label = " ".join(str(label).split())
     width = sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in label)
     if width <= max_units:
@@ -60,109 +77,100 @@ def write(rel_path, lines):
 
 
 def own_repos():
-    repos = api(f"/users/{USER}/repos?per_page=100&type=owner") or []
-    return [
-        repo for repo in repos
-        if not repo["fork"] and not repo["archived"]
-        and not repo.get("private") and repo["name"] != USER
-    ]
+    repos, cursor = [], None
+    while True:
+        page = api({"login": USER, "cursor": cursor})
+        repos.extend(
+            repo for repo in page["nodes"]
+            if not repo["isArchived"] and repo["name"] != USER
+        )
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = page["pageInfo"]["endCursor"]
+    return sorted(repos, key=lambda repo: repo["name"].lower())
 
 
-def decorations():
-    write("assets/banner.svg", banner_svg())
-    write("assets/trail.svg", trail_svg())
-    folder = ["###.....", "########", "#......#", "#......#", "#......#", "########"]
-    issue = ["..###...", ".#...#..", "#..#..#.", "#..#..#.", ".#...#..", "..###..."]
-    pull = [".##..##.", ".##..##.", "..#..#..", "..####..", "..#.....", ".##....."]
-    write("assets/button-projects.svg", button_svg("PROJECTS", 156, MINT, folder))
-    write("assets/button-issues.svg", button_svg("ISSUES", 132, AMBER, issue))
-    write("assets/button-prs.svg", button_svg("PULL REQUESTS", 220, LAVENDER, pull))
+def counts(repo):
+    return repo["issues"]["totalCount"], repo["pullRequests"]["totalCount"]
 
 
-def recent_svg(repos):
-    items = []
-    for repo in repos:
-        release = api(f"/repos/{USER}/{repo['name']}/releases/latest")
-        if not release or not release.get("published_at"):
-            continue
-        when = datetime.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")).astimezone(TZ)
-        items.append((when, repo["name"], release["tag_name"], repo.get("description") or ""))
-    items.sort(reverse=True)
-    items = items[:TOP]
-
-    top, row_h = 98, 62
-    height = top + max(len(items), 1) * row_h + 22
-    out = svg_head(height, "近期发布 · Latest drops", "最近五个公开项目的正式 Release，按发布时间排序。")
-    out += section_heading("01", "LATEST DROPS", "近期发布 / 把新想法放进背包。")
-    out.append(pixel_text("LATEST 05", 698, 34, 1, MINT))
-    for index, (when, name, tag, description) in enumerate(items):
-        y = top + index * row_h
+def project_card(repo, recent=False):
+    name = repo["name"]
+    issues, prs = counts(repo)
+    release = repo["latestRelease"]
+    accent = AMBER if issues or prs else MINT if recent else LAVENDER
+    description = f"{name} · {issues} 个未关闭 Issue · {prs} 个未关闭 PR"
+    out = svg_head(64, name, description, accent, width=CARD_WIDTH)
+    out.append(text(clip(name.removeprefix("astrbot_plugin_"), 32), 12, 20, 13, INK, 600))
+    if release:
+        when = datetime.datetime.fromisoformat(release["publishedAt"].replace("Z", "+00:00")).astimezone(TZ)
         out += [
-            pixel_box(28, y, 784, 54),
-            pixel_box(40, y + 12, 28, 28, BG, MINT if index == 0 else BORDER),
-            pixel_text(f"{index + 1:02}", 43, y + 22, 2, MINT if index == 0 else MUTED),
-            text(clip(name, 32), 84, y + 23, 16, INK, 600),
-            pixel_box(434, y + 9, 136, 24, "#2c4036", "#526d58"),
-            text(clip(tag, 15), 502, y + 26, 13, MINT, 600, "middle"),
-            text(f"{when:%Y-%m-%d}", 792, y + 25, 13, MUTED, anchor="end"),
-            text(clip(description or "新版本已发布", 92), 84, y + 44, 12, MUTED),
+            text(clip(release["tagName"], 23), 12, 38, 11, MINT),
+            text(f"{when:%Y-%m-%d}", CARD_WIDTH - 12, 38, 11, MUTED, anchor="end"),
         ]
-    if not items:
-        out.append(text("背包还是空的，下一次发布见。", 44, top + 32, 14, MUTED))
-    out.append("</svg>")
-    write("assets/recent.svg", out)
-    print(f"近期发布：{len(items)} 个项目")
-
-
-def counter(x, y, label, count, color):
-    active = bool(count)
+    else:
+        out.append(text("暂无正式发布", 12, 38, 11, MUTED))
+    out += [
+        text(f"ISS {issues}", 12, 54, 11, AMBER if issues else MUTED),
+        text(f"PR {prs}", 82, 54, 11, LAVENDER if prs else MUTED),
+        text("近期发布" if recent else "开放事项" if issues or prs else "项目", CARD_WIDTH - 12, 54, 10, accent, anchor="end"),
+        "</svg>",
+    ]
+    write(f"assets/projects/{name}.svg", out)
+    label = description
+    if release:
+        label += f" · {release['tagName']}"
     return (
-        pixel_box(x, y, 82, 22, "#30283c" if active else BG, color if active else BORDER)
-        + text(f"{label} {count}", x + 41, y + 15, 12, color if active else MUTED, 600, "middle")
+        f'  <a href="{escape(repo["url"], quote=True)}">'
+        f'<img src="./assets/projects/{name}.svg" width="{CARD_WIDTH}" height="64" '
+        f'alt="{escape(label, quote=True)}" /></a>'
     )
 
 
-def issues_svg(repos):
-    data = []
-    for repo in repos:
-        prs = len(api(f"/repos/{USER}/{repo['name']}/pulls?state=open&per_page=100") or [])
-        issues = max(repo.get("open_issues_count", 0) - prs, 0)
-        data.append((repo["name"], issues, prs))
-    data.sort(key=lambda item: (-(item[1] + item[2]), item[0].lower()))
-
-    issue_count, pr_count = sum(item[1] for item in data), sum(item[2] for item in data)
-    cols, col_w, gap, row_h, top = 3, 256, 8, 66, 130
-    rows = max((len(data) + cols - 1) // cols, 1)
-    height = top + rows * row_h + 14
-    out = svg_head(height, "待处理 · Quest log", "各公开项目未关闭的 Issue 与 Pull Request 数量。", AMBER)
-    out += section_heading("02", "QUEST LOG", "待处理 / 每一个小问题，都是下一关。", AMBER)
-    out += [
-        pixel_text(f"{issue_count:02} ISSUES", 32, 102, 1, AMBER),
-        pixel_text(f"{pr_count:02} PULL REQUESTS", 146, 102, 1, LAVENDER),
-        pixel_text(f"{len(data):02} PROJECTS", 734, 102, 1, MUTED),
+def update_profile(repos):
+    releases = sorted(
+        (repo for repo in repos if repo["latestRelease"]),
+        key=lambda repo: repo["latestRelease"]["publishedAt"], reverse=True,
+    )[:TOP]
+    recent_names = {repo["name"] for repo in releases}
+    pending = sorted(
+        (repo for repo in repos if any(counts(repo)) and repo["name"] not in recent_names),
+        key=lambda repo: (-sum(counts(repo)), repo["name"].lower()),
+    )
+    featured = releases + pending
+    featured_names = {repo["name"] for repo in featured}
+    others = [repo for repo in repos if repo["name"] not in featured_names]
+    issue_count = sum(counts(repo)[0] for repo in repos)
+    pr_count = sum(counts(repo)[1] for repo in repos)
+    cards = {repo["name"]: project_card(repo, repo["name"] in recent_names) for repo in repos}
+    block = [
+        '<p align="center">',
+        f'  <a href="https://github.com/{USER}?tab=repositories&amp;sort=updated">全部项目 · {len(repos)}</a> ·',
+        f'  <a href="https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}">Issue · {issue_count}</a> ·',
+        f'  <a href="https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}">PR · {pr_count}</a>',
+        "</p>",
     ]
-    for index, (name, issues, prs) in enumerate(data):
-        x = 28 + (index % cols) * (col_w + gap)
-        y = top + (index // cols) * row_h
-        active = bool(issues + prs)
-        display_name = name.removeprefix("astrbot_plugin_")
-        out += [
-            pixel_box(x, y, col_w, 58, SURFACE, AMBER if active else BORDER),
-            rect(x + 12, y + 13, 6, 6, AMBER if active else "#607969"),
-            text(clip(display_name, 27), x + 26, y + 21, 13, INK, 600),
-            counter(x + 12, y + 29, "ISS", issues, AMBER),
-            counter(x + 100, y + 29, "PR", prs, LAVENDER),
-            pixel_text("OPEN" if active else "OK", x + 211, y + 37, 1, AMBER if active else "#7a9c84"),
+    if featured:
+        block += ['<p align="center">', *(cards[repo["name"]] for repo in featured), "</p>"]
+    if others:
+        block += [
+            "<details>",
+            f"<summary>其余项目 · {len(others)}</summary>",
+            "",
+            '<p align="center">',
+            *(cards[repo["name"]] for repo in others),
+            "</p>",
+            "",
+            "</details>",
         ]
-    if not data:
-        out.append(text("暂时没有公开项目，准备开启新冒险。", 44, top + 32, 14, MUTED))
-    out.append("</svg>")
-    write("assets/issues.svg", out)
-    print(f"任务看板：{len(data)} 个项目，{issue_count} 个 Issue，{pr_count} 个 PR")
+    block.append('<p align="center"><sub>公开项目的未关闭数量 · 每小时自动更新</sub></p>')
+    readme_path = os.path.join(ROOT, "README.md")
+    with open(readme_path, encoding="utf-8") as fh:
+        before, content = fh.read().split("<!-- profile:start -->", 1)
+    _, after = content.split("<!-- profile:end -->", 1)
+    write("README.md", [before + "<!-- profile:start -->", *block, "<!-- profile:end -->" + after.rstrip()])
+    print(f"主页：{len(repos)} 个项目，展示 {len(featured)} 个，折叠 {len(others)} 个；Issue {issue_count} / PR {pr_count}")
 
 
 if __name__ == "__main__":
-    decorations()
-    repos = own_repos()
-    issues_svg(repos)
-    recent_svg(repos)
+    update_profile(own_repos())

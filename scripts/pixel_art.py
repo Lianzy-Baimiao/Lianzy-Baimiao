@@ -135,17 +135,17 @@ CAT = [
 ]
 
 
-def svg_head(height, title, description, accent=MINT):
+def svg_head(height, title, description, accent=MINT, width=WIDTH):
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
         f'<style>text{{font-family:{FONT}}}</style>',
         '<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#2b263f"/></pattern></defs>',
-        pixel_box(0, 0, WIDTH, height, BG, BORDER, 4),
-        f'<path d="{stepped_path(8, 8, WIDTH - 16, height - 16)}" fill="url(#grid)"/>',
+        pixel_box(0, 0, width, height, BG, BORDER, 4),
+        f'<path d="{stepped_path(8, 8, width - 16, height - 16)}" fill="url(#grid)"/>',
         rect(24, 0, 56, 4, accent),
-        rect(WIDTH - 80, height - 4, 56, 4, accent),
+        rect(width - 80, height - 4, 56, 4, accent),
     ]
 
 
