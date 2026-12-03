@@ -7,7 +7,10 @@ import os
 import unicodedata
 import urllib.request
 
-from pixel_art import AMBER, INK, LAVENDER, MINT, MUTED, svg_head, text
+from pixel_art import (
+    AMBER, BG, BORDER, INK, LAVENDER, MINT, MUTED, pixel_box, pixel_text,
+    sprite, svg_head, text,
+)
 
 USER = "Lianzy-Baimiao"
 TOP = 5
@@ -94,6 +97,41 @@ def counts(repo):
     return repo["issues"]["totalCount"], repo["pullRequests"]["totalCount"]
 
 
+def project_table(repos, cards):
+    if not repos:
+        return []
+    rows = ["<table>", "<tbody>"]
+    for start in range(0, len(repos), 3):
+        rows.append("<tr>")
+        for repo in repos[start:start + 3]:
+            rows.append(
+                f'<td width="33%" align="left">{cards[repo["name"]]}</td>'
+            )
+        rows.extend('<td width="33%">&nbsp;</td>' for _ in range(3 - len(repos[start:start + 3])))
+        rows.append("</tr>")
+    rows.extend(["</tbody>", "</table>"])
+    return rows
+
+
+def summary_table(badges):
+    rows = ["<table>", "<tbody>", "<tr>"]
+    rows.extend(f'<td width="33%" align="left">{badge}</td>' for badge in badges)
+    rows.extend(["</tr>", "</tbody>", "</table>"])
+    return rows
+
+
+def summary_button(label, count, color, icon):
+    width = CARD_WIDTH
+    return [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="36" viewBox="0 0 {width} 36" shape-rendering="crispEdges">',
+        f"<title>{label} {count:02}</title>",
+        pixel_box(0, 0, width, 36, BG, color),
+        sprite(icon, 54, 10, 2, {"#": color}),
+        pixel_text(f"{label} {count:02}", 78, 11, 2, INK),
+        "</svg>",
+    ]
+
+
 def project_card(repo, recent=False):
     name = repo["name"]
     issues, prs = counts(repo)
@@ -143,27 +181,61 @@ def update_profile(repos):
     issue_count = sum(counts(repo)[0] for repo in repos)
     pr_count = sum(counts(repo)[1] for repo in repos)
     cards = {repo["name"]: project_card(repo, repo["name"] in recent_names) for repo in repos}
+    folder_icon = ["###.....", "########", "#......#", "#......#", "#......#", "########"]
+    issue_icon = ["..###...", ".#...#..", "#..#..#.", "#..#..#.", ".#...#..", "..###..."]
+    pull_icon = [".##..##.", ".##..##.", "..#..#..", "..####..", "..#.....", ".##....."]
+    summary_buttons = [
+        (
+            f"https://github.com/{USER}?tab=repositories&amp;sort=updated",
+            "REPOS",
+            len(repos),
+            MINT,
+            folder_icon,
+            "查看全部公开项目",
+        ),
+        (
+            f"https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}",
+            "ISSUE",
+            issue_count,
+            AMBER,
+            issue_icon,
+            "查看全部未关闭 Issue",
+        ),
+        (
+            f"https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}",
+            "PRS",
+            pr_count,
+            LAVENDER,
+            pull_icon,
+            "查看全部未关闭 Pull Request",
+        ),
+    ]
+    badge_html = []
+    for url, label, count, color, icon, alt in summary_buttons:
+        asset = f"assets/buttons/{label.lower()}.svg"
+        badge = summary_button(label, count, color, icon)
+        write(asset, badge)
+        width = CARD_WIDTH
+        badge_html.append(
+            f'  <a href="{escape(url.replace("&amp;", "&"), quote=True)}">'
+            f'<img src="./{asset}" width="{width}" height="36" '
+            f'alt="{escape(alt, quote=True)} · {count}" /></a>'
+        )
     block = [
-        '<p align="center">',
-        f'  <a href="https://github.com/{USER}?tab=repositories&amp;sort=updated">全部项目 · {len(repos)}</a> ·',
-        f'  <a href="https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}">Issue · {issue_count}</a> ·',
-        f'  <a href="https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}">PR · {pr_count}</a>',
-        "</p>",
+        *summary_table(badge_html),
     ]
     if featured:
-        block += ['<p align="center">', *(cards[repo["name"]] for repo in featured), "</p>"]
+        block += project_table(featured, cards)
     if others:
         block += [
             "<details>",
             f"<summary>其余项目 · {len(others)}</summary>",
             "",
-            '<p align="center">',
-            *(cards[repo["name"]] for repo in others),
-            "</p>",
+            *project_table(others, cards),
             "",
             "</details>",
         ]
-    block.append('<p align="center"><sub>公开项目的未关闭数量 · 每小时自动更新</sub></p>')
+    block.append('<p align="left"><sub>公开项目的未关闭数量 · 每小时自动更新</sub></p>')
     readme_path = os.path.join(ROOT, "README.md")
     with open(readme_path, encoding="utf-8") as fh:
         before, content = fh.read().split("<!-- profile:start -->", 1)
