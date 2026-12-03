@@ -19,8 +19,8 @@
 <path fill="#a4e8b0" d="M45 120h6v2h-6zM43 122h2v2h-2zM51 122h2v2h-2zM43 124h2v2h-2zM49 124h4v2h-4zM43 126h2v2h-2zM47 126h2v2h-2zM51 126h2v2h-2zM43 128h4v2h-4zM51 128h2v2h-2zM43 130h2v2h-2zM51 130h2v2h-2zM45 132h6v2h-6zM59 120h2v2h-2zM57 122h4v2h-4zM59 124h2v2h-2zM59 126h2v2h-2zM59 128h2v2h-2zM59 130h2v2h-2zM57 132h6v2h-6z"/>
 <text x="84" y="121" fill="#f0ecdf" font-size="16" font-weight="600" text-anchor="start">LiteView</text>
 <path d="M438 107H566V111H570V127H566V131H438V127H434V111H438Z" fill="#526d58"/><path d="M438 109H566V111H568V127H566V129H438V127H436V111H438Z" fill="#2c4036"/>
-<text x="502" y="124" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v1.13.0</text>
-<text x="792" y="123" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-11-30</text>
+<text x="502" y="124" fill="#a4e8b0" font-size="13" font-weight="600" text-anchor="middle">v1.14.0</text>
+<text x="792" y="123" fill="#aaa2bd" font-size="13" font-weight="400" text-anchor="end">2026-12-02</text>
 <text x="84" y="142" fill="#aaa2bd" font-size="12" font-weight="400" text-anchor="start">LiteView 轻量看图：Rust 编写，离线、双击秒开、滚轮缩放，GIF / APNG / WebP 动图逐帧查看，画…</text>
 <path d="M32 160H808V164H812V210H808V214H32V210H28V164H32Z" fill="#49405f"/><path d="M32 162H808V164H810V210H808V212H32V210H30V164H32Z" fill="#211e35"/>
 <path d="M44 172H64V176H68V196H64V200H44V196H40V176H44Z" fill="#49405f"/><path d="M44 174H64V176H66V196H64V198H44V196H42V176H44Z" fill="#171626"/>
