@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="36" viewBox="0 0 260 36" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="28" viewBox="0 0 260 28" shape-rendering="crispEdges">
 <title>PRS 00</title>
-<path d="M4 0H256V4H260V32H256V36H4V32H0V4H4Z" fill="#c3a6ef"/><path d="M4 2H256V4H258V32H256V34H4V32H2V4H4Z" fill="#171626"/>
-<path fill="#c3a6ef" d="M56 10h2v2h-2zM58 10h2v2h-2zM64 10h2v2h-2zM66 10h2v2h-2zM56 12h2v2h-2zM58 12h2v2h-2zM64 12h2v2h-2zM66 12h2v2h-2zM58 14h2v2h-2zM64 14h2v2h-2zM58 16h2v2h-2zM60 16h2v2h-2zM62 16h2v2h-2zM64 16h2v2h-2zM58 18h2v2h-2zM56 20h2v2h-2zM58 20h2v2h-2z"/>
-<path fill="#f0ecdf" d="M78 11h8v2h-8zM78 13h2v2h-2zM86 13h2v2h-2zM78 15h2v2h-2zM86 15h2v2h-2zM78 17h8v2h-8zM78 19h2v2h-2zM78 21h2v2h-2zM78 23h2v2h-2zM90 11h8v2h-8zM90 13h2v2h-2zM98 13h2v2h-2zM90 15h2v2h-2zM98 15h2v2h-2zM90 17h8v2h-8zM90 19h2v2h-2zM94 19h2v2h-2zM90 21h2v2h-2zM96 21h2v2h-2zM90 23h2v2h-2zM98 23h2v2h-2zM104 11h8v2h-8zM102 13h2v2h-2zM102 15h2v2h-2zM104 17h6v2h-6zM110 19h2v2h-2zM110 21h2v2h-2zM102 23h8v2h-8zM128 11h6v2h-6zM126 13h2v2h-2zM134 13h2v2h-2zM126 15h2v2h-2zM132 15h4v2h-4zM126 17h2v2h-2zM130 17h2v2h-2zM134 17h2v2h-2zM126 19h4v2h-4zM134 19h2v2h-2zM126 21h2v2h-2zM134 21h2v2h-2zM128 23h6v2h-6zM140 11h6v2h-6zM138 13h2v2h-2zM146 13h2v2h-2zM138 15h2v2h-2zM144 15h4v2h-4zM138 17h2v2h-2zM142 17h2v2h-2zM146 17h2v2h-2zM138 19h4v2h-4zM146 19h2v2h-2zM138 21h2v2h-2zM146 21h2v2h-2zM140 23h6v2h-6z"/>
+<path d="M4 0H256V4H260V24H256V28H4V24H0V4H4Z" fill="#c3a6ef"/><path d="M4 2H256V4H258V24H256V26H4V24H2V4H4Z" fill="#171626"/>
+<path fill="#c3a6ef" d="M101 11h1v1h-1zM102 11h1v1h-1zM105 11h1v1h-1zM106 11h1v1h-1zM101 12h1v1h-1zM102 12h1v1h-1zM105 12h1v1h-1zM106 12h1v1h-1zM102 13h1v1h-1zM105 13h1v1h-1zM102 14h1v1h-1zM103 14h1v1h-1zM104 14h1v1h-1zM105 14h1v1h-1zM102 15h1v1h-1zM101 16h1v1h-1zM102 16h1v1h-1z"/>
+<text x="118" y="19" fill="#f0ecdf" font-size="11" font-weight="600" text-anchor="start">PRS 00</text>
 </svg>

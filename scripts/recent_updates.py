@@ -97,37 +97,27 @@ def counts(repo):
     return repo["issues"]["totalCount"], repo["pullRequests"]["totalCount"]
 
 
-def project_table(repos, cards):
-    if not repos:
-        return []
-    rows = ["<table>", "<tbody>"]
-    for start in range(0, len(repos), 3):
-        rows.append("<tr>")
-        for repo in repos[start:start + 3]:
-            rows.append(
-                f'<td width="33%" align="left">{cards[repo["name"]]}</td>'
-            )
-        rows.extend('<td width="33%">&nbsp;</td>' for _ in range(3 - len(repos[start:start + 3])))
-        rows.append("</tr>")
-    rows.extend(["</tbody>", "</table>"])
-    return rows
-
-
-def summary_table(badges):
-    rows = ["<table>", "<tbody>", "<tr>"]
-    rows.extend(f'<td width="33%" align="left">{badge}</td>' for badge in badges)
-    rows.extend(["</tr>", "</tbody>", "</table>"])
+def image_rows(items):
+    rows = []
+    for start in range(0, len(items), 3):
+        rows.append('<p align="left">')
+        rows.append(" ".join(items[start:start + 3]))
+        rows.append("</p>")
     return rows
 
 
 def summary_button(label, count, color, icon):
     width = CARD_WIDTH
+    caption = f"{label} {count:02}"
+    caption_width = len(caption) * 7
+    group_width = 8 + 10 + caption_width
+    icon_x = (width - group_width) // 2
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="36" viewBox="0 0 {width} 36" shape-rendering="crispEdges">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="28" viewBox="0 0 {width} 28" shape-rendering="crispEdges">',
         f"<title>{label} {count:02}</title>",
-        pixel_box(0, 0, width, 36, BG, color),
-        sprite(icon, 54, 10, 2, {"#": color}),
-        pixel_text(f"{label} {count:02}", 78, 11, 2, INK),
+        pixel_box(0, 0, width, 28, BG, color),
+        sprite(icon, icon_x, 11, 1, {"#": color}),
+        text(caption, icon_x + 18, 19, 11, INK, 600),
         "</svg>",
     ]
 
@@ -218,20 +208,17 @@ def update_profile(repos):
         width = CARD_WIDTH
         badge_html.append(
             f'  <a href="{escape(url.replace("&amp;", "&"), quote=True)}">'
-            f'<img src="./{asset}" width="{width}" height="36" '
+            f'<img src="./{asset}" width="{width}" height="28" '
             f'alt="{escape(alt, quote=True)} · {count}" /></a>'
         )
-    block = [
-        *summary_table(badge_html),
-    ]
-    if featured:
-        block += project_table(featured, cards)
+    block = image_rows(badge_html)
+    block.extend(image_rows([cards[repo["name"]] for repo in featured]))
     if others:
         block += [
             "<details>",
             f"<summary>其余项目 · {len(others)}</summary>",
             "",
-            *project_table(others, cards),
+            *image_rows([cards[repo["name"]] for repo in others]),
             "",
             "</details>",
         ]
