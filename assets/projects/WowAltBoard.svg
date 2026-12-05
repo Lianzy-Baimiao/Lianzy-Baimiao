@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
 <title id="title">WowAltBoard</title>
-<desc id="desc">WowAltBoard · 0 个未关闭 Issue · 0 个未关闭 PR</desc>
+<desc id="desc">WowAltBoard · 1 个未关闭 Issue · 0 个未关闭 PR</desc>
 <style>text{font-family:"Cascadia Mono","SFMono-Regular",Consolas,"Microsoft YaHei",monospace}</style>
 <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#2b263f"/></pattern></defs>
 <path d="M4 0H256V4H260V60H256V64H4V60H0V4H4Z" fill="#49405f"/><path d="M6 4H254V6H256V58H254V60H6V58H4V6H6Z" fill="#171626"/>
 <path d="M12 8H248V12H252V52H248V56H12V52H8V12H12Z" fill="url(#grid)"/>
-<rect x="24" y="0" width="56" height="4" fill="#c3a6ef"/>
-<rect x="180" y="60" width="56" height="4" fill="#c3a6ef"/>
+<rect x="24" y="0" width="56" height="4" fill="#f2cf8c"/>
+<rect x="180" y="60" width="56" height="4" fill="#f2cf8c"/>
 <text x="12" y="20" fill="#f0ecdf" font-size="13" font-weight="600" text-anchor="start">WowAltBoard</text>
 <text x="12" y="38" fill="#a4e8b0" font-size="11" font-weight="400" text-anchor="start">v1.22.4</text>
 <text x="248" y="38" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="end">2026-10-29</text>
-<text x="12" y="54" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="start">ISS 0</text>
+<text x="12" y="54" fill="#f2cf8c" font-size="11" font-weight="400" text-anchor="start">ISS 1</text>
 <text x="82" y="54" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="start">PR 0</text>
-<text x="248" y="54" fill="#c3a6ef" font-size="10" font-weight="400" text-anchor="end">项目</text>
+<text x="248" y="54" fill="#f2cf8c" font-size="10" font-weight="400" text-anchor="end">开放事项</text>
 </svg>
