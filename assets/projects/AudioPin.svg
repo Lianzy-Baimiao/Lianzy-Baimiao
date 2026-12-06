@@ -5,12 +5,12 @@
 <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="2" height="2" fill="#2b263f"/></pattern></defs>
 <path d="M4 0H256V4H260V60H256V64H4V60H0V4H4Z" fill="#49405f"/><path d="M6 4H254V6H256V58H254V60H6V58H4V6H6Z" fill="#171626"/>
 <path d="M12 8H248V12H252V52H248V56H12V52H8V12H12Z" fill="url(#grid)"/>
-<rect x="24" y="0" width="56" height="4" fill="#a4e8b0"/>
-<rect x="180" y="60" width="56" height="4" fill="#a4e8b0"/>
+<rect x="24" y="0" width="56" height="4" fill="#c3a6ef"/>
+<rect x="180" y="60" width="56" height="4" fill="#c3a6ef"/>
 <text x="12" y="20" fill="#f0ecdf" font-size="13" font-weight="600" text-anchor="start">AudioPin</text>
 <text x="12" y="38" fill="#a4e8b0" font-size="11" font-weight="400" text-anchor="start">v0.1.7</text>
 <text x="248" y="38" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="end">2026-11-12</text>
 <text x="12" y="54" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="start">ISS 0</text>
 <text x="82" y="54" fill="#aaa2bd" font-size="11" font-weight="400" text-anchor="start">PR 0</text>
-<text x="248" y="54" fill="#a4e8b0" font-size="10" font-weight="400" text-anchor="end">近期发布</text>
+<text x="248" y="54" fill="#c3a6ef" font-size="10" font-weight="400" text-anchor="end">项目</text>
 </svg>
