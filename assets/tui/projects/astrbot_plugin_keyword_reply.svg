@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="70" viewBox="0 0 840 70" role="img" aria-labelledby="title desc">
+<title id="title">astrbot_plugin_keyword_reply</title>
+<desc id="desc">astrbot_plugin_keyword_reply · 0 open issues · 0 open pull requests</desc>
+<style>text{font-family:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}</style>
+<rect x="0.5" y="0.5" width="839" height="69" fill="#0d1117" stroke="#303b47"/>
+<text x="17" y="29" fill="#8b9bab" font-size="13" font-weight="400" text-anchor="start">07</text>
+<text x="48" y="29" fill="#dbe5ef" font-size="15" font-weight="600" text-anchor="start">astrbot_plugin_keyword_reply</text>
+<text x="438" y="29" fill="#a7d7a0" font-size="13" font-weight="400" text-anchor="start">v1.0.8</text>
+<text x="630" y="29" fill="#8b9bab" font-size="14" font-weight="400" text-anchor="middle">00</text>
+<text x="654" y="29" fill="#8b9bab" font-size="13" font-weight="400" text-anchor="middle">/</text>
+<text x="678" y="29" fill="#8b9bab" font-size="14" font-weight="400" text-anchor="middle">00</text>
+<text x="820" y="29" fill="#8b9bab" font-size="13" font-weight="400" text-anchor="end">2026-11-08</text>
+<text x="48" y="53" fill="#8b9bab" font-size="12" font-weight="400" text-anchor="start">关键字自动回复插件（带 Web 面板）：关键字/匹配类型/回复/格式 四字段规则，匹配支持精准/模糊/前…</text>
+<text x="820" y="53" fill="#8b9bab" font-size="14" font-weight="400" text-anchor="end">↗</text>
+</svg>

@@ -1,22 +1,18 @@
-"""定时生成紧凑的项目卡片，更新主页的版本和未关闭 Issue / PR 数量。"""
+"""Generate the TUI profile from public repositories and their latest releases."""
 
 import datetime
 from html import escape
 import json
 import os
-import unicodedata
+from pathlib import Path
 import urllib.request
 
-from pixel_art import (
-    AMBER, BG, BORDER, INK, LAVENDER, MINT, MUTED, pixel_box, pixel_text,
-    sprite, svg_head, text,
-)
+from tui_art import footer, header, project_row, section
 
 USER = "Lianzy-Baimiao"
 TOP = 5
-CARD_WIDTH = 260
 TZ = datetime.timezone(datetime.timedelta(hours=8))
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parent.parent
 QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
@@ -24,7 +20,7 @@ query($login: String!, $cursor: String) {
                  privacy: PUBLIC, isFork: false) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name url isArchived
+        name url description isArchived
         latestRelease { tagName publishedAt }
         issues(states: OPEN) { totalCount }
         pullRequests(states: OPEN) { totalCount }
@@ -56,27 +52,10 @@ def api(variables):
     return result["data"]["user"]["repositories"]
 
 
-def clip(label, max_units):
-    """按显示宽度截断，中文算两格。"""
-    label = " ".join(str(label).split())
-    width = sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in label)
-    if width <= max_units:
-        return label
-    result, used = [], 0
-    for char in label:
-        units = 2 if unicodedata.east_asian_width(char) in "WF" else 1
-        if used + units > max_units - 2:
-            break
-        result.append(char)
-        used += units
-    return "".join(result) + "…"
-
-
 def write(rel_path, lines):
-    path = os.path.join(ROOT, rel_path)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
+    path = ROOT / rel_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def own_repos():
@@ -97,62 +76,36 @@ def counts(repo):
     return repo["issues"]["totalCount"], repo["pullRequests"]["totalCount"]
 
 
-def image_rows(items):
-    rows = []
-    for start in range(0, len(items), 3):
-        rows.append('<p align="left">')
-        rows.append(" ".join(items[start:start + 3]))
-        rows.append("</p>")
-    return rows
+def picture(asset, alt, url=None):
+    """The surrounding HTML link works on GitHub; links inside SVG images do not."""
+    image = (
+        '<picture>'
+        f'<source media="(max-width: 767px)" srcset="./assets/tui/{asset}-compact.svg" />'
+        f'<img src="./assets/tui/{asset}.svg" width="840" alt="{escape(alt, quote=True)}" />'
+        '</picture>'
+    )
+    return f'<a href="{escape(url, quote=True)}">{image}</a>' if url else image
 
 
-def summary_button(label, count, color, icon):
-    width = CARD_WIDTH
-    caption = f"{label} {count:02}"
-    caption_width = len(caption) * 7
-    group_width = 8 + 10 + caption_width
-    icon_x = (width - group_width) // 2
-    return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="28" viewBox="0 0 {width} 28" shape-rendering="crispEdges">',
-        f"<title>{label} {count:02}</title>",
-        pixel_box(0, 0, width, 28, BG, color),
-        sprite(icon, icon_x, 11, 1, {"#": color}),
-        text(caption, icon_x + 18, 19, 11, INK, 600),
-        "</svg>",
-    ]
+def variants(asset, renderer, *args, **kwargs):
+    for compact in (False, True):
+        suffix = "-compact" if compact else ""
+        write(f"assets/tui/{asset}{suffix}.svg", renderer(*args, compact=compact, **kwargs))
 
 
-def project_card(repo, recent=False):
-    name = repo["name"]
-    issues, prs = counts(repo)
+def project(repo, number, selected=False):
     release = repo["latestRelease"]
-    accent = AMBER if issues or prs else MINT if recent else LAVENDER
-    description = f"{name} · {issues} 个未关闭 Issue · {prs} 个未关闭 PR"
-    out = svg_head(64, name, description, accent, width=CARD_WIDTH)
-    out.append(text(clip(name.removeprefix("astrbot_plugin_"), 32), 12, 20, 13, INK, 600))
+    published = ""
     if release:
         when = datetime.datetime.fromisoformat(release["publishedAt"].replace("Z", "+00:00")).astimezone(TZ)
-        out += [
-            text(clip(release["tagName"], 23), 12, 38, 11, MINT),
-            text(f"{when:%Y-%m-%d}", CARD_WIDTH - 12, 38, 11, MUTED, anchor="end"),
-        ]
-    else:
-        out.append(text("暂无正式发布", 12, 38, 11, MUTED))
-    out += [
-        text(f"ISS {issues}", 12, 54, 11, AMBER if issues else MUTED),
-        text(f"PR {prs}", 82, 54, 11, LAVENDER if prs else MUTED),
-        text("近期发布" if recent else "开放事项" if issues or prs else "项目", CARD_WIDTH - 12, 54, 10, accent, anchor="end"),
-        "</svg>",
-    ]
-    write(f"assets/projects/{name}.svg", out)
-    label = description
+        published = f"{when:%Y-%m-%d}"
+    asset = "projects/" + repo["name"]
+    variants(asset, project_row, repo, number, published, selected=selected)
+    issues, prs = counts(repo)
+    alt = f"{repo['name']} · {issues} 个未关闭 Issue · {prs} 个未关闭 PR"
     if release:
-        label += f" · {release['tagName']}"
-    return (
-        f'  <a href="{escape(repo["url"], quote=True)}">'
-        f'<img src="./assets/projects/{name}.svg" width="{CARD_WIDTH}" height="64" '
-        f'alt="{escape(label, quote=True)}" /></a>'
-    )
+        alt += f" · {release['tagName']} · {published}"
+    return picture(asset, alt, repo["url"])
 
 
 def update_profile(repos):
@@ -165,70 +118,50 @@ def update_profile(repos):
         (repo for repo in repos if any(counts(repo)) and repo["name"] not in recent_names),
         key=lambda repo: (-sum(counts(repo)), repo["name"].lower()),
     )
-    featured = releases + pending
-    featured_names = {repo["name"] for repo in featured}
+    featured_names = recent_names | {repo["name"] for repo in pending}
     others = [repo for repo in repos if repo["name"] not in featured_names]
     issue_count = sum(counts(repo)[0] for repo in repos)
     pr_count = sum(counts(repo)[1] for repo in repos)
-    cards = {repo["name"]: project_card(repo, repo["name"] in recent_names) for repo in repos}
-    folder_icon = ["###.....", "########", "#......#", "#......#", "#......#", "########"]
-    issue_icon = ["..###...", ".#...#..", "#..#..#.", "#..#..#.", ".#...#..", "..###..."]
-    pull_icon = [".##..##.", ".##..##.", "..#..#..", "..####..", "..#.....", ".##....."]
-    summary_buttons = [
-        (
-            f"https://github.com/{USER}?tab=repositories&amp;sort=updated",
-            "REPOS",
-            len(repos),
-            MINT,
-            folder_icon,
-            "查看全部公开项目",
-        ),
-        (
-            f"https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}",
-            "ISSUE",
-            issue_count,
-            AMBER,
-            issue_icon,
-            "查看全部未关闭 Issue",
-        ),
-        (
-            f"https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}",
-            "PRS",
-            pr_count,
-            LAVENDER,
-            pull_icon,
-            "查看全部未关闭 Pull Request",
-        ),
+
+    variants("header", header, USER, len(repos), issue_count, pr_count)
+    variants("footer", footer)
+    block = ["<p>", picture("header", f"{USER} · {len(repos)} 个公开项目 · {issue_count} 个 Issue · {pr_count} 个 PR")]
+    block.extend(project(repo, index, selected=index == 1) for index, repo in enumerate(releases, 1))
+    if pending:
+        variants("pending", section, "open items", len(pending))
+        block.append(picture("pending", "其他有未关闭 Issue / PR 的项目"))
+        block.extend(project(repo, index) for index, repo in enumerate(pending, len(releases) + 1))
+    if not releases and not pending:
+        variants("empty", section, "no releases yet", 0)
+        block.append(picture("empty", "暂无正式发布"))
+    block += [picture("footer", "点击项目行打开仓库 · 每小时自动更新"), "</p>", ""]
+
+    search = f"user%3A{USER}+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3A{USER}%2F{USER}"
+    block += [
+        f'[<code>repos / {len(repos):02}</code>](https://github.com/{USER}?tab=repositories&sort=updated) · '
+        f'[<code>issues / {issue_count:02}</code>](https://github.com/issues?q=is%3Aopen+is%3Aissue+{search}) · '
+        f'[<code>pull requests / {pr_count:02}</code>](https://github.com/pulls?q=is%3Aopen+is%3Apr+{search})',
+        "",
     ]
-    badge_html = []
-    for url, label, count, color, icon, alt in summary_buttons:
-        asset = f"assets/buttons/{label.lower()}.svg"
-        badge = summary_button(label, count, color, icon)
-        write(asset, badge)
-        width = CARD_WIDTH
-        badge_html.append(
-            f'  <a href="{escape(url.replace("&amp;", "&"), quote=True)}">'
-            f'<img src="./{asset}" width="{width}" height="28" '
-            f'alt="{escape(alt, quote=True)} · {count}" /></a>'
-        )
-    block = image_rows(badge_html)
-    block.extend(image_rows([cards[repo["name"]] for repo in featured]))
     if others:
+        variants("archive", section, "projects / more", len(others))
         block += [
             "<details>",
-            f"<summary>其余项目 · {len(others)}</summary>",
+            f"<summary><code>ls projects/ --all</code> · 其余 {len(others)} 个项目</summary>",
             "",
-            *image_rows([cards[repo["name"]] for repo in others]),
+            "<p>",
+            picture("archive", f"其余 {len(others)} 个项目"),
+            *(project(repo, index) for index, repo in enumerate(others, len(featured_names) + 1)),
+            "</p>",
             "",
             "</details>",
         ]
-    block.append('<p align="left"><sub>公开项目的未关闭数量 · 每小时自动更新</sub></p>')
-    readme_path = os.path.join(ROOT, "README.md")
-    with open(readme_path, encoding="utf-8") as fh:
-        before, content = fh.read().split("<!-- profile:start -->", 1)
+
+    readme = ROOT / "README.md"
+    before, content = readme.read_text(encoding="utf-8").split("<!-- profile:start -->", 1)
     _, after = content.split("<!-- profile:end -->", 1)
     write("README.md", [before + "<!-- profile:start -->", *block, "<!-- profile:end -->" + after.rstrip()])
-    print(f"主页：{len(repos)} 个项目，展示 {len(featured)} 个，折叠 {len(others)} 个；Issue {issue_count} / PR {pr_count}")
+    print(f"TUI 主页：{len(repos)} 个项目，展示 {len(featured_names)} 个，折叠 {len(others)} 个；Issue {issue_count} / PR {pr_count}")
 
 
 if __name__ == "__main__":
