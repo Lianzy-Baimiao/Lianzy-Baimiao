@@ -1,3 +1,7 @@
+<p>
+  <a href="https://space.bilibili.com/231697508"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Bilibili-111F29?style=flat&amp;logo=bilibili&amp;logoColor=7DD3FC" /><img height="23" src="https://img.shields.io/badge/Bilibili-E6F2FA?style=flat&amp;logo=bilibili&amp;logoColor=2B7898" alt="哔哩哔哩" /></picture></a>
+</p>
+
 <!-- profile:start -->
 <p>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/header-compact.svg" /><img src="./assets/tui/header.svg" width="840" alt="Lianzy-Baimiao · 17 个公开项目 · 2 个 Issue · 0 个 PR" /></picture>
