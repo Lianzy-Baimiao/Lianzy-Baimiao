@@ -21,6 +21,7 @@ query($login: String!, $cursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         name url description isArchived
+        stargazerCount
         latestRelease { tagName publishedAt }
         issues(states: OPEN) { totalCount }
         pullRequests(states: OPEN) { totalCount }
@@ -102,7 +103,7 @@ def project(repo, number, selected=False):
     asset = "projects/" + repo["name"]
     variants(asset, project_row, repo, number, published, selected=selected)
     issues, prs = counts(repo)
-    alt = f"{repo['name']} · {issues} 个未关闭 Issue · {prs} 个未关闭 PR"
+    alt = f"{repo['name']} · ★{repo['stargazerCount']} · {issues} 个未关闭 Issue · {prs} 个未关闭 PR"
     if release:
         alt += f" · {release['tagName']} · {published}"
     return picture(asset, alt, repo["url"])

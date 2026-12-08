@@ -90,9 +90,10 @@ def project_row(repo, number, published, selected=False, compact=False):
     width = COMPACT_WIDTH if compact else WIDTH
     height = 114 if compact else 70
     name = repo["name"]
+    stars = repo.get("stargazerCount", 0)
     release = repo["latestRelease"]
     issues, prs = repo["issues"]["totalCount"], repo["pullRequests"]["totalCount"]
-    label = f"{name} · {issues} open issues · {prs} open pull requests"
+    label = f"{name} · ★{stars} · {issues} open issues · {prs} open pull requests"
     out = panel(width, height, name, label, selected)
     accent = CYAN if selected else MUTED
     if selected:
@@ -103,7 +104,7 @@ def project_row(repo, number, published, selected=False, compact=False):
     if compact:
         out += [
             text(marker, 14, 27, 14, accent),
-            text(clip(name, 33), 42, 27, 17, INK, 600),
+            text(f"{clip(name, 26)}  ★{stars}", 42, 27, 17, INK, 600),
             text(clip(description, 47), 42, 49, 13, MUTED),
             text(clip(tag, 24), 42, 73, 14, GREEN if release else MUTED),
             text(published or "--", width - 18, 73, 13, MUTED, anchor="end"),
@@ -114,7 +115,7 @@ def project_row(repo, number, published, selected=False, compact=False):
     else:
         out += [
             text(marker, 17, 29, 13, accent),
-            text(clip(name, 40), 48, 29, 15, INK, 600),
+            text(f"{clip(name, 31)}  ★{stars}", 48, 29, 15, INK, 600),
             text(clip(tag, 19), 438, 29, 13, GREEN if release else MUTED),
             text(f"{issues:02}", 630, 29, 14, AMBER if issues else MUTED, anchor="middle"),
             text("/", 654, 29, 13, MUTED, anchor="middle"),
