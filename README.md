@@ -9,7 +9,7 @@
 <a href="https://github.com/Lianzy-Baimiao/WowAltBoard"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/WowAltBoard-compact.svg" /><img src="./assets/tui/projects/WowAltBoard.svg" width="840" alt="WowAltBoard · ★8 · 0 个未关闭 Issue · 0 个未关闭 PR · v1.22.5 · 2026-12-06" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/AirPlay3"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/AirPlay3-compact.svg" /><img src="./assets/tui/projects/AirPlay3.svg" width="840" alt="AirPlay3 · ★10 · 0 个未关闭 Issue · 0 个未关闭 PR · v3.29.0 · 2026-12-05" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/FluentCal"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/FluentCal-compact.svg" /><img src="./assets/tui/projects/FluentCal.svg" width="840" alt="FluentCal · ★12 · 0 个未关闭 Issue · 0 个未关闭 PR · v0.3.27 · 2026-12-05" /></picture></a>
-<a href="https://github.com/Lianzy-Baimiao/LiteTray"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteTray-compact.svg" /><img src="./assets/tui/projects/LiteTray.svg" width="840" alt="LiteTray · ★1 · 0 个未关闭 Issue · 0 个未关闭 PR · v5.17.3 · 2026-11-25" /></picture></a>
+<a href="https://github.com/Lianzy-Baimiao/LiteTray"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteTray-compact.svg" /><img src="./assets/tui/projects/LiteTray.svg" width="840" alt="LiteTray · ★2 · 0 个未关闭 Issue · 0 个未关闭 PR · v5.17.3 · 2026-11-25" /></picture></a>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/footer-compact.svg" /><img src="./assets/tui/footer.svg" width="840" alt="点击项目行打开仓库 · 每小时自动更新" /></picture>
 </p>
 
