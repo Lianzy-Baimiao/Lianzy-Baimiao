@@ -4,16 +4,16 @@
 
 <!-- profile:start -->
 <p>
-<picture><source media="(max-width: 767px)" srcset="./assets/tui/header-compact.svg" /><img src="./assets/tui/header.svg" width="840" alt="Lianzy-Baimiao · 18 个公开项目 · 5 个 Issue · 0 个 PR" /></picture>
+<picture><source media="(max-width: 767px)" srcset="./assets/tui/header-compact.svg" /><img src="./assets/tui/header.svg" width="840" alt="Lianzy-Baimiao · 18 个公开项目 · 4 个 Issue · 0 个 PR" /></picture>
+<a href="https://github.com/Lianzy-Baimiao/AirPlay3"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/AirPlay3-compact.svg" /><img src="./assets/tui/projects/AirPlay3.svg" width="840" alt="AirPlay3 · ★14 · 0 个未关闭 Issue · 0 个未关闭 PR · v3.32.1 · 2026-12-21" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/FluentCal"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/FluentCal-compact.svg" /><img src="./assets/tui/projects/FluentCal.svg" width="840" alt="FluentCal · ★13 · 1 个未关闭 Issue · 0 个未关闭 PR · v0.3.47 · 2026-12-20" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/ChronoTray"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/ChronoTray-compact.svg" /><img src="./assets/tui/projects/ChronoTray.svg" width="840" alt="ChronoTray · ★5 · 0 个未关闭 Issue · 0 个未关闭 PR · v5.25.1 · 2026-12-20" /></picture></a>
-<a href="https://github.com/Lianzy-Baimiao/AirPlay3"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/AirPlay3-compact.svg" /><img src="./assets/tui/projects/AirPlay3.svg" width="840" alt="AirPlay3 · ★14 · 1 个未关闭 Issue · 0 个未关闭 PR · v3.32.0 · 2026-12-19" /></picture></a>
-<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★47 · 3 个未关闭 Issue · 0 个未关闭 PR · v1.20.0 · 2026-12-17" /></picture></a>
+<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★48 · 3 个未关闭 Issue · 0 个未关闭 PR · v1.20.0 · 2026-12-17" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/WowAltBoard"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/WowAltBoard-compact.svg" /><img src="./assets/tui/projects/WowAltBoard.svg" width="840" alt="WowAltBoard · ★8 · 0 个未关闭 Issue · 0 个未关闭 PR · v1.22.5 · 2026-12-06" /></picture></a>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/footer-compact.svg" /><img src="./assets/tui/footer.svg" width="840" alt="点击项目行打开仓库 · 每小时自动更新" /></picture>
 </p>
 
-[<code>repos / 18</code>](https://github.com/Lianzy-Baimiao?tab=repositories&sort=updated) · [<code>issues / 05</code>](https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao) · [<code>pull requests / 00</code>](https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao)
+[<code>repos / 18</code>](https://github.com/Lianzy-Baimiao?tab=repositories&sort=updated) · [<code>issues / 04</code>](https://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao) · [<code>pull requests / 00</code>](https://github.com/pulls?q=is%3Aopen+is%3Apr+user%3ALianzy-Baimiao+is%3Apublic+archived%3Afalse+fork%3Afalse+-repo%3ALianzy-Baimiao%2FLianzy-Baimiao)
 
 <details>
 <summary><code>ls projects/ --all</code> · 其余 13 个项目</summary>
