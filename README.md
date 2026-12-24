@@ -5,10 +5,10 @@
 <!-- profile:start -->
 <p>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/header-compact.svg" /><img src="./assets/tui/header.svg" width="840" alt="Lianzy-Baimiao · 18 个公开项目 · 4 个 Issue · 0 个 PR" /></picture>
-<a href="https://github.com/Lianzy-Baimiao/FluentCal"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/FluentCal-compact.svg" /><img src="./assets/tui/projects/FluentCal.svg" width="840" alt="FluentCal · ★14 · 1 个未关闭 Issue · 0 个未关闭 PR · v0.3.48 · 2026-12-24" /></picture></a>
+<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★53 · 2 个未关闭 Issue · 0 个未关闭 PR · v1.21.2 · 2026-12-25" /></picture></a>
+<a href="https://github.com/Lianzy-Baimiao/FluentCal"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/FluentCal-compact.svg" /><img src="./assets/tui/projects/FluentCal.svg" width="840" alt="FluentCal · ★13 · 1 个未关闭 Issue · 0 个未关闭 PR · v0.3.48 · 2026-12-24" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/ChronoTray"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/ChronoTray-compact.svg" /><img src="./assets/tui/projects/ChronoTray.svg" width="840" alt="ChronoTray · ★10 · 0 个未关闭 Issue · 0 个未关闭 PR · v5.29.1 · 2026-12-24" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/AirPlay3"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/AirPlay3-compact.svg" /><img src="./assets/tui/projects/AirPlay3.svg" width="840" alt="AirPlay3 · ★25 · 1 个未关闭 Issue · 0 个未关闭 PR · v3.37.0 · 2026-12-23" /></picture></a>
-<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★53 · 2 个未关闭 Issue · 0 个未关闭 PR · v1.21.1 · 2026-12-21" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/WowAltBoard"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/WowAltBoard-compact.svg" /><img src="./assets/tui/projects/WowAltBoard.svg" width="840" alt="WowAltBoard · ★8 · 0 个未关闭 Issue · 0 个未关闭 PR · v1.22.5 · 2026-12-06" /></picture></a>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/footer-compact.svg" /><img src="./assets/tui/footer.svg" width="840" alt="点击项目行打开仓库 · 每小时自动更新" /></picture>
 </p>
