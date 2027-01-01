@@ -5,7 +5,7 @@
 <!-- profile:start -->
 <p>
 <picture><source media="(max-width: 767px)" srcset="./assets/tui/header-compact.svg" /><img src="./assets/tui/header.svg" width="840" alt="Lianzy-Baimiao · 18 个公开项目 · 14 个 Issue · 0 个 PR" /></picture>
-<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★60 · 8 个未关闭 Issue · 0 个未关闭 PR · v1.21.2 · 2026-12-25" /></picture></a>
+<a href="https://github.com/Lianzy-Baimiao/LiteView"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/LiteView-compact.svg" /><img src="./assets/tui/projects/LiteView.svg" width="840" alt="LiteView · ★61 · 8 个未关闭 Issue · 0 个未关闭 PR · v1.21.2 · 2026-12-25" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/FluentCal"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/FluentCal-compact.svg" /><img src="./assets/tui/projects/FluentCal.svg" width="840" alt="FluentCal · ★16 · 2 个未关闭 Issue · 0 个未关闭 PR · v0.3.48 · 2026-12-24" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/ChronoTray"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/ChronoTray-compact.svg" /><img src="./assets/tui/projects/ChronoTray.svg" width="840" alt="ChronoTray · ★14 · 3 个未关闭 Issue · 0 个未关闭 PR · v5.29.1 · 2026-12-24" /></picture></a>
 <a href="https://github.com/Lianzy-Baimiao/AirPlay3"><picture><source media="(max-width: 767px)" srcset="./assets/tui/projects/AirPlay3-compact.svg" /><img src="./assets/tui/projects/AirPlay3.svg" width="840" alt="AirPlay3 · ★33 · 1 个未关闭 Issue · 0 个未关闭 PR · v3.37.0 · 2026-12-23" /></picture></a>
